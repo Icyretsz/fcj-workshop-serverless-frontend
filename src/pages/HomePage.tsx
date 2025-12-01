@@ -10,7 +10,7 @@ const HomePage: React.FC = () => {
     const [users, setUsers] = useState<User[] | null>(null);
     const [selectedUser, setSelectedUser] = useState<User | null>(null);
     const [editingUser, setEditingUser] = useState<User | null>(null);
-    const [formData, setFormData] = useState({ username: '', email: '', role: '', phone_number: '' });
+    const [formData, setFormData] = useState({ username: '', email: '', role: '', phoneNumber: '' });
 
     const { isAuthenticated, user } = useAuth();
 
@@ -40,6 +40,8 @@ const HomePage: React.FC = () => {
             }
 
             const token = user.id_token;
+
+            console.log(user)
 
             // Create user on mount (backend validates if user exists)
             const newUser = {
@@ -78,14 +80,13 @@ const HomePage: React.FC = () => {
             username: userToEdit.username,
             email: userToEdit.email,
             role: userToEdit.role,
-            phone_number: userToEdit.phone_number
+            phoneNumber: userToEdit.phone_number
         });
         setSelectedUser(null);
     };
 
     const handleUpdate = async () => {
         if (!editingUser || !user?.id_token) return;
-
         const response = await apiClient.put<User>(
             `/users/${editingUser.id}`,
             formData,
@@ -119,7 +120,7 @@ const HomePage: React.FC = () => {
 
     const handleCancelEdit = () => {
         setEditingUser(null);
-        setFormData({ username: '', email: '', role: '', phone_number: '' });
+        setFormData({ username: '', email: '', role: '', phoneNumber: '' });
     };
 
     if (loading) {
@@ -163,7 +164,7 @@ const HomePage: React.FC = () => {
                         </tr>
                         </thead>
                         <tbody>
-                        {users && users.map((u) => (
+                        {users && isAuthenticated && users.map((u) => (
                             <tr key={u.id}>
                                 <td style={{ padding: '12px', border: '1px solid #ddd' }}>{u.id}</td>
                                 <td style={{ padding: '12px', border: '1px solid #ddd' }}>{u.username}</td>
@@ -283,6 +284,15 @@ const HomePage: React.FC = () => {
                                     type="text"
                                     value={formData.role}
                                     onChange={(e) => setFormData({ ...formData, role: e.target.value })}
+                                    style={{ width: '100%', padding: '8px', borderRadius: '3px', border: '1px solid #ddd' }}
+                                />
+                            </div>
+                            <div style={{ marginBottom: '10px' }}>
+                                <label style={{ display: 'block', marginBottom: '5px' }}>Phone number:</label>
+                                <input
+                                    type="text"
+                                    value={formData.phoneNumber}
+                                    onChange={(e) => setFormData({ ...formData, phoneNumber: e.target.value })}
                                     style={{ width: '100%', padding: '8px', borderRadius: '3px', border: '1px solid #ddd' }}
                                 />
                             </div>
