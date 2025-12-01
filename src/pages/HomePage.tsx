@@ -41,8 +41,6 @@ const HomePage: React.FC = () => {
 
             const token = user.id_token;
 
-            console.log(user)
-
             // Create user on mount (backend validates if user exists)
             const newUser = {
                 cognitoSub: user.profile.sub || '',
